@@ -36,7 +36,7 @@ public class Quiz {
             cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Question> questions = new ArrayList<>();
 
-    @OneToMany(mappedBy = "quiz", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "quiz", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<QuizSubmission> quizSubmissions = new ArrayList<>();
 
     protected Quiz() {

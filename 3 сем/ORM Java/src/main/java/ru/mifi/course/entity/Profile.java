@@ -28,7 +28,7 @@ public class Profile {
     @Column(name = "avatar_url")
     private String avatarUrl;
 
-    protected Profile() {
+    public Profile() {
     }
 
     public Profile(User user, String bio, String avatarUrl) {

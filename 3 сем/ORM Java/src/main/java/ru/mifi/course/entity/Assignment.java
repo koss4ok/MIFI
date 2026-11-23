@@ -1,6 +1,7 @@
 package ru.mifi.course.entity;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -38,7 +39,7 @@ public class Assignment {
     @Column(name = "max_score")
     private Integer maxScore;
 
-    @OneToMany(mappedBy = "assignment", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "assignment", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Submission> submissions = new ArrayList<>();
 
     protected Assignment() {

@@ -15,6 +15,10 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
 
     List<Course> findByCategoryId(Long categoryId);
 
+    boolean existsByCategoryId(Long categoryId);
+
+    long countByTeacherId(Long teacherId);
+
     @Query("select c from Course c left join fetch c.category left join fetch c.teacher where c.id = :id")
     Optional<Course> findDetailedById(@Param("id") Long id);
 

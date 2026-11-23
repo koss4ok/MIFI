@@ -51,7 +51,7 @@ public class User {
     @OneToMany(mappedBy = "student", fetch = FetchType.LAZY)
     private List<CourseReview> reviews = new ArrayList<>();
 
-    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Notification> notifications = new ArrayList<>();
 
     protected User() {

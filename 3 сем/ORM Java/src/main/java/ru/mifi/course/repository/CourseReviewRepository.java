@@ -9,4 +9,6 @@ public interface CourseReviewRepository extends JpaRepository<CourseReview, Long
     List<CourseReview> findByCourseId(Long courseId);
 
     List<CourseReview> findByStudentId(Long studentId);
+
+    long countByStudentId(Long studentId);
 }

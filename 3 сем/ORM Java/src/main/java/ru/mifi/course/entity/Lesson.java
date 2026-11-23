@@ -1,5 +1,6 @@
 package ru.mifi.course.entity;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -34,7 +35,7 @@ public class Lesson {
     @Column(name = "video_url")
     private String videoUrl;
 
-    @OneToMany(mappedBy = "lesson", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "lesson", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Assignment> assignments = new ArrayList<>();
 
     protected Lesson() {

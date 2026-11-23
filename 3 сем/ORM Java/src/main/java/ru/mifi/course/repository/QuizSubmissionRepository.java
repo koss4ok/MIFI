@@ -10,6 +10,8 @@ public interface QuizSubmissionRepository extends JpaRepository<QuizSubmission, 
 
     List<QuizSubmission> findByStudentId(Long studentId);
 
+    long countByStudentId(Long studentId);
+
     List<QuizSubmission> findByQuizId(Long quizId);
 
     boolean existsByQuizIdAndStudentId(Long quizId, Long studentId);

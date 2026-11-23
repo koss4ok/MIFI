@@ -17,5 +17,7 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 
     long countByCourseId(Long courseId);
 
+    long countByStudentId(Long studentId);
+
     void deleteByStudentIdAndCourseId(Long studentId, Long courseId);
 }
