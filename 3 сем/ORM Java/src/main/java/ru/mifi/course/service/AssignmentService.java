@@ -86,6 +86,16 @@ public class AssignmentService {
         assignmentRepository.delete(assignment);
     }
 
+    @Transactional
+    public AssignmentDto update(Long id, AssignmentRequest request) {
+        Assignment assignment = requireAssignment(id);
+        assignment.setTitle(request.title());
+        assignment.setDescription(request.description());
+        assignment.setDueDate(request.dueDate());
+        assignment.setMaxScore(request.maxScore());
+        return toDto(assignment);
+    }
+
     /**
      * Студент отправляет решение. Один студент может отправить только одно решение
      * на каждое задание: повторная отправка отклоняется на уровне сервиса и ограничения БД.

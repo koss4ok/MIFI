@@ -76,9 +76,10 @@ public class EnrollmentService {
     }
 
     @Transactional
-    public EnrollmentDto complete(Long courseId, Long studentId) {
-        Enrollment enrollment = enrollmentRepository.findByStudentIdAndCourseId(studentId, courseId)
-                .orElseThrow(() -> new ResourceNotFoundException("Запись на курс не найдена"));
+    public EnrollmentDto complete(Long enrollmentId) {
+        Enrollment enrollment = enrollmentRepository.findById(enrollmentId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Запись на курс с id " + enrollmentId + " не найдена"));
         enrollment.setStatus(EnrollmentStatus.COMPLETED);
         return toDto(enrollment);
     }
