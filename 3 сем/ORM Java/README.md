@@ -226,6 +226,10 @@ docker compose up --build
 | POST `/api/courses/{courseId}/reviews?studentId=1` | Отзыв: `rating`, `comment` |
 | GET `/api/courses/{courseId}/reviews` | Отзывы курса |
 
+В текущей реализации на каждый вопрос выбирается один вариант ответа — этого
+достаточно для проверки знаний и сохранения результата; тип вопроса
+`MULTIPLE_CHOICE` сохраняется как задел под будущее расширение.
+
 ## Пример запроса (PowerShell)
 
 ```powershell
