@@ -80,6 +80,10 @@ docker compose up --build
 
 Параметры можно переопределить в `docker-compose.yml` или через файл `.env`.
 
+Под управлением профиля `dev` схема обновляется через `ddl-auto=update`,
+профиль `test` переключает приложение на H2 в памяти для тестов. Профиль
+включается параметром `--spring.profiles.active=dev`.
+
 ## Демонстрационные данные
 
 При первом запуске создаются пользователи:
@@ -173,7 +177,13 @@ docker compose up --build
 | PUT `/api/courses/{id}` | Обновить курс |
 | DELETE `/api/courses/{id}` | Удалить курс (запрещено, если есть записи) |
 | POST `/api/courses/{id}/modules` | Добавить модуль: `title`, `orderIndex`, `description` |
+| GET `/api/modules/{moduleId}` | Модуль с уроками |
+| PUT `/api/modules/{moduleId}` | Обновить модуль |
+| DELETE `/api/modules/{moduleId}` | Удалить модуль (каскадно с уроками) |
 | POST `/api/modules/{moduleId}/lessons` | Добавить урок: `title`, `content`, `videoUrl` |
+| GET `/api/lessons/{lessonId}` | Урок |
+| PUT `/api/lessons/{lessonId}` | Обновить урок |
+| DELETE `/api/lessons/{lessonId}` | Удалить урок |
 
 ### Запись на курс
 

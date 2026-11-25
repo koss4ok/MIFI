@@ -1,0 +1,12 @@
+# Профиль разработки: схема обновляется по моделям, демо-данные включены.
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: ${DB_DDL_AUTO:update}
+    properties:
+      hibernate:
+        format_sql: false
+
+app:
+  demo:
+    enabled: ${DEMO_DATA:true}

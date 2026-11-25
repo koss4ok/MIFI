@@ -157,6 +157,63 @@ public class CourseService {
                 saved.getContent(), saved.getVideoUrl());
     }
 
+    public ModuleDto getModule(Long moduleId) {
+        Module module = moduleRepository.findById(moduleId)
+                .orElseThrow(() -> new ResourceNotFoundException("Модуль с id " + moduleId + " не найден"));
+        return new ModuleDto(module.getId(), module.getCourse().getId(), module.getTitle(),
+                module.getOrderIndex(), module.getDescription(),
+                lessonRepository.findByModuleId(moduleId).stream()
+                        .map(CourseService::toLessonDto)
+                        .toList());
+    }
+
+    public LessonDto getLesson(Long lessonId) {
+        Lesson lesson = lessonRepository.findById(lessonId)
+                .orElseThrow(() -> new ResourceNotFoundException("Урок с id " + lessonId + " не найден"));
+        return toLessonDto(lesson);
+    }
+
+    @Transactional
+    public ModuleDto updateModule(Long moduleId, ModuleRequest request) {
+        Module module = moduleRepository.findById(moduleId)
+                .orElseThrow(() -> new ResourceNotFoundException("Модуль с id " + moduleId + " не найден"));
+        module.setTitle(request.title());
+        if (request.orderIndex() != null) {
+            module.setOrderIndex(request.orderIndex());
+        }
+        module.setDescription(request.description());
+        return getModule(moduleId);
+    }
+
+    @Transactional
+    public void deleteModule(Long moduleId) {
+        Module module = moduleRepository.findById(moduleId)
+                .orElseThrow(() -> new ResourceNotFoundException("Модуль с id " + moduleId + " не найден"));
+        moduleRepository.delete(module);
+    }
+
+    @Transactional
+    public LessonDto updateLesson(Long lessonId, LessonRequest request) {
+        Lesson lesson = lessonRepository.findById(lessonId)
+                .orElseThrow(() -> new ResourceNotFoundException("Урок с id " + lessonId + " не найден"));
+        lesson.setTitle(request.title());
+        lesson.setContent(request.content());
+        lesson.setVideoUrl(request.videoUrl());
+        return toLessonDto(lesson);
+    }
+
+    @Transactional
+    public void deleteLesson(Long lessonId) {
+        Lesson lesson = lessonRepository.findById(lessonId)
+                .orElseThrow(() -> new ResourceNotFoundException("Урок с id " + lessonId + " не найден"));
+        lessonRepository.delete(lesson);
+    }
+
+    private static LessonDto toLessonDto(Lesson lesson) {
+        return new LessonDto(lesson.getId(), lesson.getModule().getId(),
+                lesson.getTitle(), lesson.getContent(), lesson.getVideoUrl());
+    }
+
     public Course requireCourse(Long id) {
         return courseRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Курс с id " + id + " не найден"));

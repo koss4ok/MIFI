@@ -1,6 +1,7 @@
 package ru.mifi.course;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -78,8 +79,7 @@ class RestApiIntegrationTest {
     }
 
     @Test
-    void fullLearningFlowThroughApi() throws Exception {
-        int categoryId = id(createPost("/api/categories",
+    void fullLearningFlowThroughApi() throws Exception {        int categoryId = id(createPost("/api/categories",
                 "{\"name\":\"Категория " + suffix + "\"}"));
         int teacherId = id(createPost("/api/users",
                 "{\"name\":\"Преподаватель\",\"email\":\"teacher-" + suffix + "@test.ru\",\"role\":\"TEACHER\"}"));
@@ -140,6 +140,46 @@ class RestApiIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"rating\":5,\"comment\":\"Отлично\"}"))
                 .andExpect(status().isCreated());
+    }
+
+    @Test
+    void modulesAndLessonsSupportUpdateAndDelete() throws Exception {
+        int courseId = createCourse();
+        int moduleId = createModule(courseId);
+        int lessonId = createLesson(moduleId);
+
+        mvc.perform(put("/api/modules/" + moduleId).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Модуль обновлённый\",\"orderIndex\":5,\"description\":\"Новое\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.title").value("Модуль обновлённый"))
+                .andExpect(jsonPath("$.lessons.length()").value(1));
+
+        mvc.perform(put("/api/lessons/" + lessonId).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Урок обновлённый\",\"content\":\"Новый текст\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.title").value("Урок обновлённый"));
+
+        mvc.perform(delete("/api/lessons/" + lessonId))
+                .andExpect(status().isNoContent());
+        mvc.perform(get("/api/lessons/" + lessonId))
+                .andExpect(status().isNotFound());
+
+        mvc.perform(delete("/api/modules/" + moduleId))
+                .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void deletingEnrolledCourseReturnsConflict() throws Exception {
+        int courseId = createCourse();
+        int studentId = id(createPost("/api/users",
+                "{\"name\":\"Студент\",\"email\":\"student-" + suffix + "@test.ru\",\"role\":\"STUDENT\"}"));
+
+        mvc.perform(post("/api/courses/" + courseId + "/enroll")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"studentId\":" + studentId + "}"))
+                .andExpect(status().isCreated());
+        mvc.perform(delete("/api/courses/" + courseId))
+                .andExpect(status().isConflict());
     }
 
     private MvcResult createPost(String url, String body) throws Exception {
