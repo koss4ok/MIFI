@@ -1,0 +1,31 @@
+name: ORM Java CI
+
+on:
+  push:
+    paths:
+      - '3 сем/ORM Java/**'
+  pull_request:
+    paths:
+      - '3 сем/ORM Java/**'
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run tests
+        working-directory: '3 сем/ORM Java'
+        run: bash mvnw -q test
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        working-directory: '3 сем/ORM Java'
+        run: docker build -t orm-course-platform .
