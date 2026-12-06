@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: orm-course-platform
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/orm_platform}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: ${DB_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: never
+
+server:
+  port: ${SERVER_PORT:8080}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  demo:
+    enabled: ${DEMO_DATA:true}
+
+logging:
+  level:
+    ru.mifi.course: ${LOG_LEVEL:INFO}
