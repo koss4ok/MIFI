@@ -1,0 +1,83 @@
+{
+  "uid": "hello-heap-80",
+  "title": "Hello World — heap memory above 80%",
+  "folderUID": "ag6kxs71ry2gwd",
+  "ruleGroup": "Hello World JVM",
+  "orgId": 1,
+  "condition": "B",
+  "noDataState": "NoData",
+  "execErrState": "Error",
+  "for": "1m",
+  "labels": {
+    "severity": "warning",
+    "service": "hello-world-app"
+  },
+  "annotations": {
+    "summary": "JVM heap usage is above 80%",
+    "description": "The Hello World Spring Boot application has exceeded 80% heap usage."
+  },
+  "dashboardUid": "hello-world-observability",
+  "panelId": 2,
+  "data": [
+    {
+      "refId": "A",
+      "queryType": "",
+      "relativeTimeRange": {
+        "from": 300,
+        "to": 0
+      },
+      "datasourceUid": "PBFA97CFB590B2093",
+      "model": {
+        "expr": "100 * max(jvm_memory_used_bytes{area=\"heap\",app=\"hello-world\",id=\"Tenured Gen\"}) / max(jvm_memory_max_bytes{area=\"heap\",app=\"hello-world\",id=\"Tenured Gen\"})",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "refId": "A"
+      }
+    },
+    {
+      "refId": "B",
+      "queryType": "",
+      "relativeTimeRange": {
+        "from": 0,
+        "to": 0
+      },
+      "datasourceUid": "-100",
+      "model": {
+        "conditions": [
+          {
+            "evaluator": {
+              "params": [
+                80
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "and"
+            },
+            "query": {
+              "params": [
+                "A"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          }
+        ],
+        "datasource": {
+          "type": "__expr__",
+          "uid": "-100"
+        },
+        "expression": "A",
+        "hide": false,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "refId": "B",
+        "type": "classic_conditions"
+      }
+    }
+  ]
+}

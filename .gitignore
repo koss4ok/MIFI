@@ -22,3 +22,6 @@ check_out/
 
 # Compiled classes
 *.class
+
+kubectl
+minikube-linux-amd64

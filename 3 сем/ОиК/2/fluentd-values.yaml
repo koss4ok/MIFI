@@ -1,0 +1,71 @@
+image:
+  tag: v1.20.1-debian-elasticsearch8-1.1
+
+variant: elasticsearch8
+variantVersion: "1.6"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
+
+fileConfigs:
+  01_sources.conf: |-
+    <source>
+      @type tail
+      @id in_tail_container_logs
+      @label @KUBERNETES
+      path /var/log/containers/hello-world-*_monitoring_hello-world-*.log
+      pos_file /var/log/fluentd-hello-world.pos
+      tag kubernetes.*
+      read_from_head true
+      <parse>
+        @type multi_format
+        <pattern>
+          format json
+          time_key time
+          time_type string
+          time_format "%Y-%m-%dT%H:%M:%S.%NZ"
+          keep_time_key false
+        </pattern>
+        <pattern>
+          format regexp
+          expression /^(?<time>.+) (?<stream>stdout|stderr)( (.))? (?<log>.*)$/
+          time_format '%Y-%m-%dT%H:%M:%S.%NZ'
+          keep_time_key false
+        </pattern>
+      </parse>
+      emit_unmatched_lines true
+    </source>
+
+    <source>
+      @type prometheus
+      bind 0.0.0.0
+      port 24231
+      metrics_path /metrics
+    </source>
+
+  04_outputs.conf: |-
+    <label @OUTPUT>
+      <match **>
+        @type elasticsearch
+        host "elasticsearch.monitoring.svc.cluster.local"
+        port 9200
+        scheme http
+        logstash_format true
+        logstash_prefix kubernetes
+        include_tag_key true
+        verify_es_version_at_startup true
+        suppress_type_name true
+        <buffer>
+          @type memory
+          flush_interval 5s
+          retry_forever true
+          retry_max_interval 30
+          chunk_limit_size 1m
+        </buffer>
+      </match>
+    </label>

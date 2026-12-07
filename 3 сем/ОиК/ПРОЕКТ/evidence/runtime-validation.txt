@@ -1,0 +1,31 @@
+$ kubectl get pods -n monitoring -l app=sentiment-api -o wide
+NAME                            READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+sentiment-api-67556d4cf-9bttv   1/1     Running   0          2m50s   10.244.0.54   minikube   <none>           <none>
+sentiment-api-67556d4cf-9frxj   1/1     Running   0          119s    10.244.0.56   minikube   <none>           <none>
+sentiment-api-67556d4cf-bwbft   1/1     Running   0          2m25s   10.244.0.55   minikube   <none>           <none>
+
+$ kubectl get svc sentiment-api -n monitoring
+NAME            TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+sentiment-api   LoadBalancer   10.106.172.68   <pending>     80:30710/TCP   17m
+
+$ kubectl get ingress sentiment-api -n monitoring
+NAME            CLASS   HOSTS             ADDRESS        PORTS   AGE
+sentiment-api   nginx   sentiment.local   192.168.49.2   80      16m
+
+$ kubectl get hpa sentiment-api -n monitoring
+NAME            REFERENCE                  TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+sentiment-api   Deployment/sentiment-api   cpu: 11%/60%   3         6         3          17m
+
+$ kubectl top pods -n monitoring -l app=sentiment-api
+NAME                            CPU(cores)   MEMORY(bytes)   
+sentiment-api-67556d4cf-9bttv   11m          116Mi           
+sentiment-api-67556d4cf-9frxj   23m          112Mi           
+sentiment-api-67556d4cf-bwbft   11m          114Mi           
+
+$ minikube node containerd image size
+docker.io/library/sentiment-api                          1.0.0                               faf896c2227c9       94MB
+
+$ Prometheus up{app="sentiment-api",pod=~"sentiment-api-67556d4cf-.*"}
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","app":"sentiment-api","instance":"10.244.0.54:8080","job":"kubernetes-pods","namespace":"monitoring","node":"minikube","pod":"sentiment-api-67556d4cf-9bttv","pod_template_hash":"67556d4cf"},"value":[1796672308.513,"1"]},{"metric":{"__name__":"up","app":"sentiment-api","instance":"10.244.0.55:8080","job":"kubernetes-pods","namespace":"monitoring","node":"minikube","pod":"sentiment-api-67556d4cf-bwbft","pod_template_hash":"67556d4cf"},"value":[1796672308.513,"1"]},{"metric":{"__name__":"up","app":"sentiment-api","instance":"10.244.0.56:8080","job":"kubernetes-pods","namespace":"monitoring","node":"minikube","pod":"sentiment-api-67556d4cf-9frxj","pod_template_hash":"67556d4cf"},"value":[1796672308.513,"1"]}]}}
+$ Prometheus sentiment_requests_total by result
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"result":"all"},"value":[1796672308.648,"7"]},{"metric":{"result":"positive"},"value":[1796672308.648,"4"]},{"metric":{"result":"negative"},"value":[1796672308.648,"2"]},{"metric":{"result":"neutral"},"value":[1796672308.648,"1"]}]}}
