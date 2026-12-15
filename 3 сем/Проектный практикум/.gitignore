@@ -1,0 +1,13 @@
+# Maven
+target/
+
+# Local SQLite database files
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# IDEA / OS
+.idea/
+*.iml
+.DS_Store
