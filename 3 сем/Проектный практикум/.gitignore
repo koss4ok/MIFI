@@ -7,6 +7,9 @@ data/
 *.db-shm
 *.db-wal
 
+# Локальные инструменты (например, JDK в .tools/jdk)
+.tools/
+
 # IDEA / OS
 .idea/
 *.iml

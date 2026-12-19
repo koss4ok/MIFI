@@ -4,15 +4,17 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck source=scripts/lib.sh
+source "$ROOT_DIR/scripts/lib.sh"
+setup_java_env
 cd "$ROOT_DIR"
 
-JAVA_BIN="${JAVA_BIN:-java}"
 JAR="${JAR:-target/referral-friends-service.jar}"
 PORT="${SMOKE_PORT:-18080}"
 BASE="http://127.0.0.1:$PORT"
 
 if [ ! -f "$JAR" ]; then
-  mvn -q -DskipTests package
+  ./mvnw -q -DskipTests package
 fi
 
 TMP_DIR="$(mktemp -d)"
