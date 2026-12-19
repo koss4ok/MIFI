@@ -1,0 +1,25 @@
+$ curl -s http://127.0.0.1:18082/healthz
+ok
+$ curl -s -X POST http://127.0.0.1:18082/analyze ...
+{"sample":{"timestamp":"2026-01-01T00:00:00Z","cpu":50,"rps":500},"result":{"prediction":49.913811999999965,"z_score":0.04033771909034459,"anomaly":false,"samples":50}}
+$ kubectl exec deployment/redis -- redis-cli GET stream:latest
+{"sample":{"timestamp":"2026-01-01T00:00:00Z","cpu":49.1599,"rps":500},"result":{"prediction":49.974021999999835,"z_score":-0.389247035818496,"anomaly":false,"samples":50}}
+$ curl -s http://127.0.0.1:18082/metrics | grep stream_
+stream_anomalies_total 1
+stream_cache_errors_total 0
+stream_cpu_prediction 49.91938399999982
+stream_request_duration_seconds_bucket{le="0.005"} 711
+stream_request_duration_seconds_bucket{le="0.01"} 711
+stream_request_duration_seconds_bucket{le="0.025"} 711
+stream_request_duration_seconds_bucket{le="0.05"} 711
+stream_request_duration_seconds_bucket{le="0.1"} 711
+stream_request_duration_seconds_bucket{le="0.25"} 711
+stream_request_duration_seconds_bucket{le="0.5"} 711
+stream_request_duration_seconds_bucket{le="1"} 711
+stream_request_duration_seconds_bucket{le="2.5"} 711
+stream_request_duration_seconds_bucket{le="5"} 711
+stream_request_duration_seconds_bucket{le="10"} 711
+stream_request_duration_seconds_bucket{le="+Inf"} 711
+stream_request_duration_seconds_sum 0.021856169
+stream_request_duration_seconds_count 711
+stream_samples_total 711

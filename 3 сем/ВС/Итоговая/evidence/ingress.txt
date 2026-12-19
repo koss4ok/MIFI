@@ -1,0 +1,4 @@
+$ curl -s http://127.0.0.1:18080/analyze -H Content-Type:application/json -d ...
+{"sample":{"timestamp":"2026-01-01T00:00:00Z","cpu":50,"rps":500},"result":{"prediction":49.90343199999795,"z_score":0.04492641851359821,"anomaly":false,"samples":50}}
+$ curl -s http://127.0.0.1:18080/metrics | grep "^stream_samples_total"
+stream_samples_total 0

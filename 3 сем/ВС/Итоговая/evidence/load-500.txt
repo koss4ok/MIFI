@@ -1,0 +1,32 @@
+$ /tmp/stream-load -url http://127.0.0.1:18082/analyze -rate 500 -duration 5m
+elapsed=10s scheduled=5000 ok=4995 errors=0 dropped=0 anomalies=9
+elapsed=20s scheduled=10000 ok=9995 errors=0 dropped=0 anomalies=19
+elapsed=30s scheduled=15000 ok=14995 errors=0 dropped=0 anomalies=29
+elapsed=40s scheduled=20000 ok=19995 errors=0 dropped=0 anomalies=39
+elapsed=50s scheduled=25000 ok=24995 errors=0 dropped=0 anomalies=49
+elapsed=60s scheduled=30000 ok=29995 errors=0 dropped=0 anomalies=59
+elapsed=70s scheduled=35000 ok=34995 errors=0 dropped=0 anomalies=69
+elapsed=80s scheduled=40000 ok=39995 errors=0 dropped=0 anomalies=79
+elapsed=90s scheduled=45000 ok=44995 errors=0 dropped=0 anomalies=89
+elapsed=100s scheduled=50000 ok=49995 errors=0 dropped=0 anomalies=99
+elapsed=110s scheduled=55000 ok=54995 errors=0 dropped=0 anomalies=109
+elapsed=120s scheduled=60000 ok=59995 errors=0 dropped=0 anomalies=119
+elapsed=130s scheduled=65000 ok=64995 errors=0 dropped=0 anomalies=129
+elapsed=140s scheduled=70000 ok=69995 errors=0 dropped=0 anomalies=139
+elapsed=150s scheduled=75000 ok=74995 errors=0 dropped=0 anomalies=149
+elapsed=160s scheduled=80000 ok=79995 errors=0 dropped=0 anomalies=159
+elapsed=170s scheduled=85000 ok=84995 errors=0 dropped=0 anomalies=169
+elapsed=180s scheduled=90000 ok=89995 errors=0 dropped=0 anomalies=179
+elapsed=190s scheduled=95000 ok=94995 errors=0 dropped=0 anomalies=189
+elapsed=200s scheduled=100000 ok=99995 errors=0 dropped=0 anomalies=199
+elapsed=210s scheduled=105000 ok=104995 errors=0 dropped=0 anomalies=209
+elapsed=220s scheduled=110000 ok=109995 errors=0 dropped=0 anomalies=219
+elapsed=230s scheduled=115000 ok=114995 errors=0 dropped=0 anomalies=229
+elapsed=240s scheduled=120000 ok=119995 errors=0 dropped=0 anomalies=239
+elapsed=250s scheduled=125000 ok=124995 errors=0 dropped=0 anomalies=249
+elapsed=260s scheduled=130000 ok=129995 errors=0 dropped=0 anomalies=259
+elapsed=270s scheduled=135000 ok=134995 errors=0 dropped=0 anomalies=269
+elapsed=280s scheduled=140000 ok=139995 errors=0 dropped=0 anomalies=279
+elapsed=290s scheduled=145000 ok=144995 errors=0 dropped=0 anomalies=289
+elapsed=300s scheduled=150000 ok=149995 errors=0 dropped=0 anomalies=299
+target_rps=500 duration=300.0s total_wall=300.00s scheduled=150000 ok=150000 errors=0 dropped=0 achieved_rps=500.00 p50_ms=1.250 p95_ms=1.643 p99_ms=2.285 anomalies=299

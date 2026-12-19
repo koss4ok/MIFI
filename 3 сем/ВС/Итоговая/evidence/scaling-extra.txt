@@ -1,0 +1,80 @@
+2026-12-19T17:28:54Z
+NAME             REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 64%/70%   2         5         2          7m9s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   2/2     2            2           7m9s
+2026-12-19T17:29:13Z
+NAME             REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 64%/70%   2         5         2          7m27s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   2/2     2            2           7m27s
+2026-12-19T17:29:28Z
+NAME             REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 56%/70%   2         5         2          7m42s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   2/2     2            2           7m42s
+2026-12-19T17:29:46Z
+NAME             REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 64%/70%   2         5         2          8m
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   2/2     2            2           8m
+2026-12-19T17:30:01Z
+NAME             REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 58%/70%   2         5         2          8m16s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   2/2     2            2           8m16s
+2026-12-19T17:30:20Z
+NAME             REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 51%/70%   2         5         2          8m34s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   2/2     2            2           8m34s
+2026-12-19T17:30:35Z
+NAME             REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 64%/70%   2         5         2          8m49s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   2/2     2            2           8m49s
+2026-12-19T17:30:50Z
+NAME             REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 72%/70%   2         5         2          9m4s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   2/2     2            2           9m8s
+2026-12-19T17:31:09Z
+NAME             REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 109%/70%   2         5         2          9m23s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   2/4     4            2           9m23s
+2026-12-19T17:31:24Z
+NAME             REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 92%/70%   2         5         4          9m38s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   4/4     4            4           9m38s
+2026-12-19T17:31:42Z
+NAME             REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 118%/70%   2         5         4          9m56s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   4/4     4            4           9m56s
+2026-12-19T17:31:57Z
+NAME             REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 5%/70%   2         5         4          10m
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   4/4     4            4           10m
+2026-12-19T17:32:16Z
+NAME             REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 1%/70%   2         5         4          10m
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   4/4     4            4           10m
+2026-12-19T17:32:31Z
+NAME             REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 1%/70%   2         5         4          10m
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   4/4     4            4           10m
+2026-12-19T17:32:49Z
+NAME             REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 1%/70%   2         5         4          11m
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   4/4     4            4           11m
+2026-12-19T17:33:04Z
+NAME             REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 1%/70%   2         5         4          11m
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   4/4     4            4           11m

@@ -1,0 +1,8 @@
+$ /tmp/stream-load -url http://127.0.0.1:18082/analyze -rate 1000 -duration 1m
+elapsed=10s scheduled=10000 ok=9990 errors=0 dropped=0 anomalies=20
+elapsed=20s scheduled=20000 ok=19990 errors=0 dropped=0 anomalies=40
+elapsed=30s scheduled=30000 ok=29990 errors=0 dropped=0 anomalies=60
+elapsed=40s scheduled=40000 ok=39990 errors=0 dropped=0 anomalies=80
+elapsed=50s scheduled=50000 ok=49990 errors=0 dropped=0 anomalies=100
+elapsed=60s scheduled=60000 ok=59990 errors=0 dropped=0 anomalies=120
+target_rps=1000 duration=60.0s total_wall=60.00s scheduled=60000 ok=60000 errors=0 dropped=0 achieved_rps=999.96 p50_ms=1.348 p95_ms=1.754 p99_ms=2.133 anomalies=120

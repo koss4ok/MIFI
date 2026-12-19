@@ -1,0 +1,81 @@
+$ kubectl get nodes
+NAME                       STATUS   ROLES           AGE     VERSION
+stream-lab-control-plane   Ready    control-plane   7m56s   v1.32.2
+$ kubectl get pods,svc,hpa,ingress
+NAME                                  READY   STATUS    RESTARTS   AGE
+pod/alertmanager-544b96bb4c-rssr9     1/1     Running   0          6m27s
+pod/grafana-5f6847b49d-9c42z          1/1     Running   0          6m27s
+pod/prometheus-99dfbc685-chrzz        1/1     Running   0          6m27s
+pod/redis-fd96b6b56-kllsn             1/1     Running   0          6m28s
+pod/stream-service-6f47bb444b-gpbnb   1/1     Running   0          6m27s
+pod/stream-service-6f47bb444b-kffct   1/1     Running   0          6m27s
+
+NAME                      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/alertmanager      ClusterIP   10.96.42.229    <none>        9093/TCP   6m27s
+service/grafana           ClusterIP   10.96.49.172    <none>        3000/TCP   6m27s
+service/kubernetes        ClusterIP   10.96.0.1       <none>        443/TCP    7m49s
+service/prometheus        ClusterIP   10.96.87.214    <none>        9090/TCP   6m27s
+service/redis             ClusterIP   10.96.164.218   <none>        6379/TCP   6m28s
+service/stream-headless   ClusterIP   None            <none>        8080/TCP   6m27s
+service/stream-service    ClusterIP   10.96.33.183    <none>        8080/TCP   6m27s
+
+NAME                                                 REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/stream-service   Deployment/stream-service   cpu: 64%/70%   2         5         2          6m27s
+
+NAME                                       CLASS   HOSTS   ADDRESS     PORTS   AGE
+ingress.networking.k8s.io/stream-service   nginx   *       localhost   80      2m32s
+$ kubectl get hpa stream-service -o yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"name":"stream-service","namespace":"default"},"spec":{"maxReplicas":5,"metrics":[{"resource":{"name":"cpu","target":{"averageUtilization":70,"type":"Utilization"}},"type":"Resource"}],"minReplicas":2,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"stream-service"}}}
+  creationTimestamp: "2026-12-19T17:21:46Z"
+  name: stream-service
+  namespace: default
+  resourceVersion: "1364"
+  uid: 4bfd335a-4d75-47a6-a97c-4f9d689ae7b9
+spec:
+  maxReplicas: 5
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 70
+        type: Utilization
+    type: Resource
+  minReplicas: 2
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: stream-service
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-19T17:22:01Z"
+    message: recommended size matches current size
+    reason: ReadyForNewScale
+    status: "True"
+    type: AbleToScale
+  - lastTransitionTime: "2026-12-19T17:22:19Z"
+    message: the HPA was able to successfully calculate a replica count from cpu resource
+      utilization (percentage of request)
+    reason: ValidMetricFound
+    status: "True"
+    type: ScalingActive
+  - lastTransitionTime: "2026-12-19T17:22:19Z"
+    message: the desired count is within the acceptable range
+    reason: DesiredWithinRange
+    status: "False"
+    type: ScalingLimited
+  currentMetrics:
+  - resource:
+      current:
+        averageUtilization: 64
+        averageValue: 64m
+      name: cpu
+    type: Resource
+  currentReplicas: 2
+  desiredReplicas: 2
+$ docker image inspect stream-service:local
+size=11784818 bytes

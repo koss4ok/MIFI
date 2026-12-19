@@ -1,0 +1,15 @@
+2026-12-19T17:31:09Z
+NAME             REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 109%/70%   2         5         2          9m23s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   2/4     4            2           9m23s
+2026-12-19T17:31:24Z
+NAME             REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 92%/70%   2         5         4          9m38s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   4/4     4            4           9m38s
+2026-12-19T17:31:42Z
+NAME             REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+stream-service   Deployment/stream-service   cpu: 118%/70%   2         5         4          9m56s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+stream-service   4/4     4            4           9m56s
