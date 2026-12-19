@@ -1,0 +1,10 @@
+groups:
+  - name: stream-alerts
+    rules:
+      - alert: StreamAnomalyBurst
+        expr: sum(increase(stream_anomalies_total[1m])) > 5
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: More than five anomalies in the last minute

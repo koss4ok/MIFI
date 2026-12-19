@@ -1,0 +1,13 @@
+{
+  "uid": "stream-analytics",
+  "title": "Поток: аналитика и Redis",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {"from": "now-15m", "to": "now"},
+  "panels": [
+    {"id": 1, "type": "timeseries", "title": "Аномалий в минуту", "gridPos": {"h": 9, "w": 8, "x": 0, "y": 0}, "targets": [{"expr": "sum(increase(stream_anomalies_total[1m]))", "refId": "A"}]},
+    {"id": 2, "type": "timeseries", "title": "Скользящее среднее CPU", "gridPos": {"h": 9, "w": 8, "x": 8, "y": 0}, "targets": [{"expr": "stream_cpu_prediction", "refId": "A"}]},
+    {"id": 3, "type": "timeseries", "title": "Ошибки и пропуски записи Redis", "gridPos": {"h": 9, "w": 8, "x": 16, "y": 0}, "targets": [{"expr": "sum(rate(stream_cache_errors_total[1m]))", "refId": "A"}]}
+  ]
+}
