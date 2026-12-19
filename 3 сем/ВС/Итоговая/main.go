@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"log"
 	"math"
 	"net/http"
@@ -82,10 +83,24 @@ func analyze(jobs chan<- job, updates chan<- []byte) http.HandlerFunc {
 			http.Error(w, "POST required", http.StatusMethodNotAllowed)
 			return
 		}
-		var s sample
+		var input struct {
+			Timestamp *time.Time `json:"timestamp"`
+			CPU       *float64   `json:"cpu"`
+			RPS       *float64   `json:"rps"`
+		}
 		dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096))
 		dec.DisallowUnknownFields()
-		if err := dec.Decode(&s); err != nil || s.Timestamp.IsZero() || math.IsNaN(s.CPU) || math.IsInf(s.CPU, 0) || s.CPU < 0 || s.CPU > 100 || s.RPS < 0 || math.IsInf(s.RPS, 0) || math.IsNaN(s.RPS) {
+		if err := dec.Decode(&input); err != nil || input.Timestamp == nil || input.CPU == nil || input.RPS == nil {
+			http.Error(w, "invalid sample: timestamp, cpu (0..100), rps (>=0) required", http.StatusBadRequest)
+			return
+		}
+		var trailing any
+		if dec.Decode(&trailing) != io.EOF {
+			http.Error(w, "exactly one JSON object required", http.StatusBadRequest)
+			return
+		}
+		s := sample{Timestamp: *input.Timestamp, CPU: *input.CPU, RPS: *input.RPS}
+		if s.Timestamp.IsZero() || math.IsNaN(s.CPU) || math.IsInf(s.CPU, 0) || s.CPU < 0 || s.CPU > 100 || s.RPS < 0 || math.IsInf(s.RPS, 0) || math.IsNaN(s.RPS) {
 			http.Error(w, "invalid sample: timestamp, cpu (0..100), rps (>=0) required", http.StatusBadRequest)
 			return
 		}

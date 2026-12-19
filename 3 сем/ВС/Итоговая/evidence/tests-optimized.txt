@@ -1,0 +1,12 @@
+=== RUN   TestWindowAndAnomaly
+--- PASS: TestWindowAndAnomaly (0.00s)
+=== RUN   TestSyntheticQuality
+    analytics_test.go:51: 10%-tolerance accuracy 100.00% (941/941); false positives 0.00% (0/941); spikes detected 9/9
+--- PASS: TestSyntheticQuality (0.00s)
+=== RUN   TestOptimizedAgainstReference
+--- PASS: TestOptimizedAgainstReference (0.00s)
+=== RUN   TestAnalyzeHTTP
+--- PASS: TestAnalyzeHTTP (0.00s)
+PASS
+ok  	stream-service	0.006s
+?   	stream-service/cmd/load	[no test files]

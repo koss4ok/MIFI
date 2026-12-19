@@ -1,0 +1,2 @@
+ok  	stream-service	1.029s
+?   	stream-service/cmd/load	[no test files]

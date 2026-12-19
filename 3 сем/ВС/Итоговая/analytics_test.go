@@ -66,3 +66,30 @@ func BenchmarkObserve(b *testing.B) {
 		w.observe(50 + float64(i%5))
 	}
 }
+
+func TestOptimizedAgainstReference(t *testing.T) {
+	var w window
+	var history []float64
+	for i := 0; i < 20000; i++ {
+		value := 50 + 10*math.Sin(float64(i)*0.15)
+		got := w.observe(value)
+		if len(history) >= 10 {
+			var sum, sq float64
+			for _, x := range history {
+				sum += x
+			}
+			mean := sum / float64(len(history))
+			for _, x := range history {
+				sq += (x - mean) * (x - mean)
+			}
+			z := (value - mean) / math.Sqrt(sq/float64(len(history)))
+			if math.Abs(got.Prediction-mean) > 1e-7 || math.Abs(got.ZScore-z) > 1e-6 || got.Anomaly != (math.Abs(z) > 2) {
+				t.Fatalf("iteration %d got %+v, mean=%v z=%v", i, got, mean, z)
+			}
+		}
+		history = append(history, value)
+		if len(history) > windowSize {
+			history = history[1:]
+		}
+	}
+}

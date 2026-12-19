@@ -4,12 +4,13 @@ import "math"
 
 const windowSize = 50
 
-// window deliberately computes statistics from the full window. Later
-// optimization can be measured against this simple, readable baseline.
+// window keeps centered moments for constant-time updates on a bounded window.
 type window struct {
 	values [windowSize]float64
 	count  int
 	next   int
+	mean   float64
+	m2     float64
 }
 
 type result struct {
@@ -24,17 +25,8 @@ type result struct {
 func (w *window) observe(value float64) result {
 	r := result{Samples: w.count}
 	if w.count > 0 {
-		var sum float64
-		for i := 0; i < w.count; i++ {
-			sum += w.values[i]
-		}
-		r.Prediction = sum / float64(w.count)
-		var variance float64
-		for i := 0; i < w.count; i++ {
-			d := w.values[i] - r.Prediction
-			variance += d * d
-		}
-		std := math.Sqrt(variance / float64(w.count))
+		r.Prediction = w.mean
+		std := math.Sqrt(math.Max(0, w.m2) / float64(w.count))
 		if w.count >= 10 {
 			if std > 1e-9 {
 				r.ZScore = (value - r.Prediction) / std
@@ -46,10 +38,21 @@ func (w *window) observe(value float64) result {
 			}
 		}
 	}
+	if w.count == windowSize {
+		old := w.values[w.next]
+		newMean := (float64(w.count)*w.mean - old) / float64(w.count-1)
+		w.m2 -= (old - w.mean) * (old - newMean)
+		w.mean = newMean
+		w.count--
+	}
+	w.count++
+	delta := value - w.mean
+	w.mean += delta / float64(w.count)
+	w.m2 += delta * (value - w.mean)
+	if w.m2 < 0 { // clamp tiny floating-point round-off
+		w.m2 = 0
+	}
 	w.values[w.next] = value
 	w.next = (w.next + 1) % windowSize
-	if w.count < windowSize {
-		w.count++
-	}
 	return r
 }
