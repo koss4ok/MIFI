@@ -1,0 +1,16 @@
+$ bash docker-wsl.sh compose ps
+            Name                          Command               State                                          Ports                                       
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+go-microservice_app_1          /server                          Up       0.0.0.0:8080->8080/tcp,:::8080->8080/tcp                                          
+go-microservice_minio-init_1   /init-bucket                     Exit 0                                                                                     
+go-microservice_minio_1        /usr/bin/minio server /dat ...   Up       0.0.0.0:9000->9000/tcp,:::9000->9000/tcp, 0.0.0.0:9001->9001/tcp,:::9001->9001/tcp
+$ docker run --rm --network host go-microservice-wrk -t12 -c500 -d60s http://localhost:8080/api/users
+Running 1m test @ http://localhost:8080/api/users
+  12 threads and 500 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     6.16ms    5.96ms  83.78ms   85.88%
+    Req/Sec     8.05k     1.03k   25.08k    71.81%
+  5766922 requests in 1.00m, 1.06GB read
+  Non-2xx or 3xx responses: 5700429
+Requests/sec:  95996.09
+Transfer/sec:     18.12MB

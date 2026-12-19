@@ -1,0 +1,45 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261218133542
+Имя пользователя: WIN-85G776D194I\user
+Запуск от имени пользователя: WIN-85G776D194I\user
+Имя конфигурации: 
+Компьютер: WIN-85G776D194I (Microsoft Windows NT 10.0.19045.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\user\Desktop\Учёба\3 сем\ВС\2\go-microservice\evidence\capture.ps1 -Scenario test
+ИД процесса: 7616
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+$ wsl --exec bash evidence/evidence.sh test
+$ bash evidence/test-go.sh
+$ go test -v ./...
+?       go-microservice/cmd/init-bucket [no test files]
+?       go-microservice/handlers        [no test files]
+?       go-microservice/metrics [no test files]
+?       go-microservice/models  [no test files]
+?       go-microservice/services        [no test files]
+?       go-microservice/utils   [no test files]
+=== RUN   TestCRUDAndMetrics
+2026/12/18 08:36:08 audit action=CREATE user_id=1
+2026/12/18 08:36:08 notification action=CREATE user_id=1
+2026/12/18 08:36:08 audit action=UPDATE user_id=1
+2026/12/18 08:36:08 notification action=UPDATE user_id=1
+2026/12/18 08:36:08 audit action=DELETE user_id=1
+2026/12/18 08:36:08 notification action=DELETE user_id=1
+--- PASS: TestCRUDAndMetrics (0.00s)
+=== RUN   TestRateLimit
+--- PASS: TestRateLimit (0.00s)
+=== RUN   TestConcurrentUsers
+--- PASS: TestConcurrentUsers (0.00s)
+PASS
+ok      go-microservice 0.006s
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261218133610
+**********************
