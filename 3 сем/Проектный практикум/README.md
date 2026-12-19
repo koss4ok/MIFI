@@ -26,6 +26,11 @@ Spring Framework, Spring Boot, Quarkus, Micronaut и аналогичные се
 * для дымовой проверки через `curl`: `curl` и `jq`;
 * SQLite отдельно устанавливать не нужно — драйвер встроен в приложение.
 
+Скрипты `scripts/run-demo.sh` и `scripts/smoke-test.sh` самостоятельно ищут Java:
+в `JAVA_BIN`, `JAVA_HOME`, `PATH`, а также в `.tools/jdk`, `~/.local/opt/jdk-17`,
+`~/.local/opt/jdk` и `~/.sdkman/candidates/java/current`. Если `java` не добавлена в
+`PATH`, можно задать `JAVA_HOME` или `JAVA_BIN`, либо положить JDK в `.tools/jdk`.
+
 ## Сборка и запуск
 
 Из каталога проекта:
