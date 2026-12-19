@@ -32,11 +32,17 @@ curl -s http://localhost:8080/analyze -H 'Content-Type: application/json' \
 curl -s http://localhost:8080/metrics | grep '^stream_'
 ```
 
+Если настройки WSL ссылаются на отсутствующий `docker-credential-desktop.exe`,
+вместо команды Compose используйте `bash scripts/compose-check.sh`: скрипт
+выделяет отдельный временный `DOCKER_CONFIG`, не изменяя пользовательские
+учётные данные. Для частного реестра потребуются отдельные настройки доступа.
+
 Prometheus: `http://localhost:9090`, Grafana: `http://localhost:3000`
 (логин/пароль `admin/admin`), Alertmanager: `http://localhost:9093`.
 Дашборды Grafana создаются автоматически. Оповещение срабатывает, когда число
 аномалий за минуту больше 5. Получатель Alertmanager учебный, без внешнего
-канала доставки.
+канала доставки. P95 на дашборде — приближение по корзинам гистограммы
+Prometheus, а не точный перцентиль измерений клиента.
 
 ## Kubernetes (kind)
 
