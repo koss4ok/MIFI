@@ -107,6 +107,8 @@ curl -sS http://localhost:8080/api/me/referral-code -H 'X-User-Id: 1'
 * [`docs/TESTING.md`](docs/TESTING.md) — тесты, результаты выполнения и ограничения.
 * [`examples/mandatory-scenarios.md`](examples/mandatory-scenarios.md) — примеры curl-запросов
   и фактических ответов для всех обязательных сценариев и дополнительных операций.
+* [`Отчет_о_проделанной_работе.docx`](Отчет_о_проделанной_работе.docx) — итоговый отчёт
+  о работе со скриншотами curl-запросов.
 
 ## Реализованная функциональность
 
