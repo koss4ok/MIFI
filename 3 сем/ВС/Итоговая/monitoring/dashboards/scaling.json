@@ -1,0 +1,25 @@
+{
+  "uid": "stream-scaling",
+  "title": "Поток: масштабирование",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {"from": "now-15m", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Доступные цели Prometheus (реплики сервиса)",
+      "description": "Число обнаруженных и доступных Prometheus реплик, не значение desiredReplicas HPA.",
+      "gridPos": {"h": 10, "w": 12, "x": 0, "y": 0},
+      "targets": [{"expr": "sum(up{job=\"stream-service\"})", "refId": "A"}]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "CPU процесса по репликам, ядра",
+      "gridPos": {"h": 10, "w": 12, "x": 12, "y": 0},
+      "targets": [{"expr": "rate(process_cpu_seconds_total{job=\"stream-service\"}[1m])", "refId": "A"}]
+    }
+  ]
+}
