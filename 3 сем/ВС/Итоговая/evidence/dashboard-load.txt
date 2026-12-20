@@ -1,0 +1,13 @@
+elapsed=10s scheduled=10000 ok=0 errors=9990 dropped=0 anomalies=0
+elapsed=20s scheduled=20000 ok=0 errors=19990 dropped=0 anomalies=0
+elapsed=30s scheduled=30000 ok=0 errors=29990 dropped=0 anomalies=0
+elapsed=40s scheduled=40000 ok=0 errors=39990 dropped=0 anomalies=0
+elapsed=50s scheduled=50000 ok=0 errors=49990 dropped=0 anomalies=0
+elapsed=60s scheduled=60000 ok=0 errors=59990 dropped=0 anomalies=0
+elapsed=70s scheduled=70000 ok=0 errors=69990 dropped=0 anomalies=0
+elapsed=80s scheduled=80000 ok=0 errors=79990 dropped=0 anomalies=0
+elapsed=90s scheduled=90000 ok=7280 errors=82710 dropped=0 anomalies=18
+elapsed=100s scheduled=100000 ok=17280 errors=82710 dropped=0 anomalies=38
+elapsed=110s scheduled=110000 ok=27280 errors=82710 dropped=0 anomalies=58
+elapsed=120s scheduled=120000 ok=37280 errors=82710 dropped=0 anomalies=78
+target_rps=1000 duration=120.0s total_wall=120.00s scheduled=120000 ok=37290 errors=82710 dropped=0 achieved_rps=310.75 p50_ms=0.510 p95_ms=0.778 p99_ms=1.006 anomalies=78
